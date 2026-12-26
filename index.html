@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Սոֆի ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&family=Noto+Serif+Armenian:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose: #ff5c93;
+            --violet: #b97aff;
+            --gold: #ffd98e;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100dvh;
+            background:
+                radial-gradient(circle at 20% 15%, rgba(255, 92, 147, 0.22), transparent 42%),
+                radial-gradient(circle at 82% 20%, rgba(185, 122, 255, 0.24), transparent 45%),
+                radial-gradient(ellipse at 50% 100%, #1c0b2e 0%, #0d0518 55%, #06030c 100%);
+            font-family: 'Noto Sans Armenian', sans-serif;
+            color: #fff7fb;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .font-serif-hy {
+            font-family: 'Noto Serif Armenian', serif;
+        }
+
+        #sky {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .aurora {
+            position: fixed;
+            inset: -20%;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(45% 35% at 30% 30%, rgba(255, 92, 147, 0.16), transparent 70%),
+                radial-gradient(50% 40% at 75% 65%, rgba(185, 122, 255, 0.16), transparent 70%);
+            filter: blur(45px);
+            animation: auroraDrift 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraDrift {
+            0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+            100% { transform: translate3d(3%, 2%, 0) scale(1.08); }
+        }
+
+        .glass-card {
+            position: relative;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
+            backdrop-filter: blur(24px) saturate(140%);
+            -webkit-backdrop-filter: blur(24px) saturate(140%);
+            border: 1px solid rgba(255, 195, 224, 0.24);
+            box-shadow:
+                0 28px 80px rgba(0, 0, 0, 0.65),
+                0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+                0 0 60px rgba(255, 92, 147, 0.12);
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255, 217, 142, 0.45), rgba(255, 92, 147, 0.1), rgba(185, 122, 255, 0.45));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .text-gradient {
+            background: linear-gradient(125deg, #ffffff 0%, #ffd5e5 38%, #ff85b3 68%, #d6b4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-glow {
+            filter: drop-shadow(0 0 18px rgba(255, 92, 147, 0.38));
+        }
+
+        .btn-magic {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff4d8d 0%, #c95cff 55%, #8d6bff 100%);
+            box-shadow: 0 12px 34px rgba(255, 77, 141, 0.45), 0 0 24px rgba(185, 122, 255, 0.28);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+
+        .btn-magic::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -130%;
+            width: 65%;
+            height: 180%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transform: rotate(22deg);
+            animation: sheen 4.2s ease-in-out infinite;
+        }
+
+        @keyframes sheen {
+            0%, 68% { left: -130%; }
+            100% { left: 160%; }
+        }
+
+        .btn-magic:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 16px 42px rgba(255, 77, 141, 0.62), 0 0 32px rgba(185, 122, 255, 0.4);
+        }
+
+        .btn-magic:active {
+            transform: scale(0.96);
+        }
+
+        .btn-shy {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #f3e4f8;
+            backdrop-filter: blur(10px);
+            transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+        }
+
+        @keyframes floatEnvelope {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+
+        .envelope-float {
+            animation: floatEnvelope 3.8s ease-in-out infinite;
+        }
+
+        .halo {
+            position: relative;
+        }
+
+        .halo::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 217, 142, 0.45);
+            animation: haloPulse 2.6s ease-out infinite;
+        }
+
+        @keyframes haloPulse {
+            0% { transform: scale(0.92); opacity: 0.75; }
+            100% { transform: scale(1.42); opacity: 0; }
+        }
+
+        .caret {
+            display: inline-block;
+            width: 2px;
+            height: 0.95em;
+            margin-left: 4px;
+            vertical-align: middle;
+            background: linear-gradient(to bottom, #ffd98e, #ff5c93);
+            animation: blink 0.85s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .panel {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 430px;
+            padding: 18px;
+        }
+
+        .panel.hidden {
+            display: none;
+        }
+
+        .panel.show {
+            display: block;
+            animation: panelIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes panelIn {
+            from { opacity: 0; transform: translateY(22px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .pill-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 9999px;
+            font-size: 11px;
+            letter-spacing: 0.04em;
+            color: #ffd98e;
+            background: rgba(255, 217, 142, 0.1);
+            border: 1px solid rgba(255, 217, 142, 0.28);
+        }
+    </style>
+</head>
+<body>
+    <div class="aurora"></div>
+    <canvas id="sky"></canvas>
+
+    <!-- 1. Конверт -->
+    <section id="panel-intro" class="panel show">
+        <div class="glass-card rounded-[2.25rem] px-7 py-9 sm:px-9 text-center">
+            <div class="flex justify-center mb-5">
+                <span class="pill-note">✦ Միայն քո սրտի համար</span>
+            </div>
+
+            <div class="flex justify-center mb-7">
+                <div class="halo envelope-float w-24 h-24 rounded-full bg-gradient-to-br from-pink-500/25 via-fuchsia-500/15 to-amber-300/20 border border-pink-200/35 flex items-center justify-center shadow-2xl">
+                    <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none">
+                        <defs>
+                            <linearGradient id="g1" x1="6" y1="10" x2="42" y2="38" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#ffd98e"/>
+                                <stop offset="50%" stop-color="#ff6ca3"/>
+                                <stop offset="100%" stop-color="#c38bff"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="6" y="12" width="36" height="24" rx="5" fill="rgba(255,255,255,0.08)" stroke="url(#g1)" stroke-width="2"/>
+                        <path d="M8 15L24 27L40 15" stroke="url(#g1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M24 33.5C24 33.5 18.5 29.6 18.5 25.8C18.5 23.8 20.1 22.5 21.8 22.5C22.9 22.5 23.6 23.1 24 23.8C24.4 23.1 25.1 22.5 26.2 22.5C27.9 22.5 29.5 23.8 29.5 25.8C29.5 29.6 24 33.5 24 33.5Z" fill="#ff5c93"/>
+                    </svg>
+                </div>
+            </div>
+
+            <h1 class="font-serif-hy text-2xl sm:text-[28px] font-bold leading-snug mb-3">
+                Սոֆի, ունեմ մի <span class="text-gradient text-glow">կարևոր հարց</span>
+            </h1>
+
+            <p class="text-xs sm:text-sm text-pink-100/75 leading-relaxed mb-8 max-w-xs mx-auto">
+                Փոքրիկ գաղտնի նամակ՝ լի ջերմությամբ, լույսով ու անկեղծ զգացումներով։
+            </p>
+
+            <button id="btn-open" class="btn-magic w-full py-3.5 rounded-full text-sm sm:text-[15px] font-semibold text-white cursor-pointer">
+                Բացել նամակը ✨
+            </button>
+        </div>
+    </section>
+
+    <!-- 2. Главный вопрос -->
+    <section id="panel-question" class="panel hidden">
+        <div class="glass-card rounded-[2.25rem] px-7 py-9 sm:px-9 text-center">
+            <div class="flex justify-center mb-4">
+                <span class="pill-note">♥ Ամենաանկեղծ պահը</span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-pink-200/80 mb-2">Սիրելի Սոֆի,</p>
+
+            <h2 class="font-serif-hy text-xl sm:text-2xl font-bold text-gradient text-glow leading-relaxed min-h-[4.3rem] mb-4">
+                <span id="typed"></span><span class="caret"></span>
+            </h2>
+
+            <p class="text-xs sm:text-sm text-pink-50/80 leading-relaxed mb-8">
+                Քո ժպիտը դարձնում է իմ ամեն օրն ավելի լուսավոր։ Ես կուզենայի կիսել քեզ հետ ամեն գեղեցիկ պահ։
+            </p>
+
+            <div class="flex items-center justify-center gap-3.5 min-h-[54px] relative">
+                <button id="btn-yes" class="btn-magic px-8 py-3 rounded-full text-sm sm:text-base font-semibold text-white cursor-pointer">
+                    Այո՛ ❤️
+                </button>
+                <button id="btn-no" class="btn-shy px-6 py-3 rounded-full text-sm font-medium cursor-pointer">
+                    Ոչ
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Финал -->
+    <section id="panel-final" class="panel hidden">
+        <div class="glass-card rounded-[2.25rem] px-7 py-9 sm:px-9 text-center">
+            <div class="flex justify-center mb-4">
+                <span class="pill-note">✦ Մեր նոր գլուխը</span>
+            </div>
+
+            <div class="text-5xl sm:text-6xl mb-4 envelope-float">🥂💖</div>
+
+            <h2 class="font-serif-hy text-2xl sm:text-[26px] font-bold text-gradient text-glow leading-snug mb-3">
+                Դու ինձ ամենաերջանիկը դարձրիր
+            </h2>
+
+            <p class="text-xs sm:text-sm text-pink-100/85 leading-relaxed mb-7">
+                Շնորհակալ եմ, Սոֆի։ Խոստանում եմ միշտ լինել քո կողքին, հոգ տանել ու պահել քո այդ գեղեցիկ ժպիտը։ ❤️
+            </p>
+
+            <button id="btn-more" class="btn-magic px-7 py-3 rounded-full text-xs sm:text-sm font-semibold text-white cursor-pointer">
+                Էլի հրավառություն 🎆
+            </button>
+        </div>
+    </section>
+
+    <script>
+        const canvas = document.getElementById('sky');
+        const ctx = canvas.getContext('2d');
+        let w = window.innerWidth;
+        let h = window.innerHeight;
+        let pointerX = w * 0.5;
+        let pointerY = h * 0.5;
+
+        function resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function updatePointer(e) {
+            const pt = e.touches ? e.touches[0] : e;
+            if (!pt) return;
+            pointerX = pt.clientX;
+            pointerY = pt.clientY;
+        }
+        window.addEventListener('mousemove', updatePointer, { passive: true });
+        window.addEventListener('touchmove', updatePointer, { passive: true });
+
+        const stars = Array.from({ length: 90 }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.5 + 0.35,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.025 + 0.008,
+            parallax: Math.random() * 16 + 4
+        }));
+
+        const fireflies = Array.from({ length: 18 }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            r: Math.random() * 2.5 + 1.2,
+            alpha: Math.random() * 0.6 + 0.2
+        }));
+
+        let sparks = [];
+
+        function drawHeart(x, y, size, color, alpha, rot) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rot);
+            ctx.globalAlpha = Math.max(0, alpha);
+            ctx.fillStyle = color;
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            const top = size * 0.28;
+            ctx.moveTo(0, top);
+            ctx.bezierCurveTo(0, 0, -size * 0.52, 0, -size * 0.52, top);
+            ctx.bezierCurveTo(-size * 0.52, size * 0.65, 0, size * 0.85, 0, size);
+            ctx.bezierCurveTo(0, size * 0.85, size * 0.52, size * 0.65, size * 0.52, top);
+            ctx.bezierCurveTo(size * 0.52, 0, 0, 0, 0, top);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function burst(x, y, count = 48, power = 8.2) {
+            const palette = ['#ff5c93', '#ffa8c8', '#d6b4ff', '#ffd98e', '#ffffff'];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+                const speed = Math.random() * power + 1.8;
+                sparks.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 2.2,
+                    size: Math.random() * 11 + 6,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    alpha: 1,
+                    decay: Math.random() * 0.013 + 0.008,
+                    gravity: 0.12,
+                    rot: (Math.random() - 0.5) * 0.9,
+                    vr: (Math.random() - 0.5) * 0.09,
+                    isHeart: Math.random() > 0.32
+                });
+            }
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            burst(e.clientX, e.clientY, 14, 4.2);
+        });
+
+        function loop() {
+            ctx.clearRect(0, 0, w, h);
+
+            const px = (pointerX / w - 0.5);
+            const py = (pointerY / h - 0.5);
+
+            for (const s of stars) {
+                s.phase += s.speed;
+                const alpha = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(s.phase));
+                const sx = s.x - px * s.parallax;
+                const sy = s.y - py * s.parallax;
+                ctx.fillStyle = `rgba(255, 245, 252, ${alpha})`;
+                ctx.beginPath();
+                ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            for (const f of fireflies) {
+                f.x += f.vx;
+                f.y += f.vy;
+                if (f.x < -20) f.x = w + 20;
+                if (f.x > w + 20) f.x = -20;
+                if (f.y < -20) f.y = h + 20;
+                if (f.y > h + 20) f.y = -20;
+
+                const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 4.5);
+                grad.addColorStop(0, `rgba(255, 217, 142, ${f.alpha})`);
+                grad.addColorStop(1, 'transparent');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r * 4.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const p = sparks[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.vx *= 0.988;
+                p.alpha -= p.decay;
+                p.rot += p.vr;
+
+                if (p.alpha <= 0) {
+                    sparks.splice(i, 1);
+                    continue;
+                }
+
+                if (p.isHeart) {
+                    drawHeart(p.x, p.y, p.size, p.color, p.alpha, p.rot);
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size * 0.24, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            requestAnimationFrame(loop);
+        }
+        loop();
+
+        const panelIntro = document.getElementById('panel-intro');
+        const panelQuestion = document.getElementById('panel-question');
+        const panelFinal = document.getElementById('panel-final');
+        const btnOpen = document.getElementById('btn-open');
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const btnMore = document.getElementById('btn-more');
+        const typed = document.getElementById('typed');
+
+        const questionText = 'Սոֆի, կդառնա՞ս իմ ընկերուհին։';
+
+        function typeText() {
+            let idx = 0;
+            typed.textContent = '';
+            function next() {
+                if (idx < questionText.length) {
+                    typed.textContent += questionText[idx++];
+                    setTimeout(next, 85);
+                }
+            }
+            next();
+        }
+
+        function switchPanel(from, to) {
+            from.classList.remove('show');
+            from.classList.add('hidden');
+            to.classList.remove('hidden');
+            to.classList.add('show');
+        }
+
+        btnOpen.addEventListener('click', () => {
+            const rect = btnOpen.getBoundingClientRect();
+            burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42, 7.2);
+            switchPanel(panelIntro, panelQuestion);
+            setTimeout(typeText, 240);
+        });
+
+        function dodgeNo(e) {
+            e.preventDefault();
+            const pad = 22;
+            const bw = btnNo.offsetWidth;
+            const bh = btnNo.offsetHeight;
+            const x = pad + Math.random() * Math.max(20, w - bw - pad * 2);
+            const y = pad + Math.random() * Math.max(20, h - bh - pad * 2);
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = `${x}px`;
+            btnNo.style.top = `${y}px`;
+            btnNo.style.zIndex = '60';
+        }
+
+        btnNo.addEventListener('mouseenter', dodgeNo);
+        btnNo.addEventListener('touchstart', dodgeNo, { passive: false });
+        btnNo.addEventListener('click', dodgeNo);
+
+        function celebration() {
+            burst(w * 0.5, h * 0.42, 68, 9.2);
+            setTimeout(() => burst(w * 0.22, h * 0.34, 42, 7.6), 240);
+            setTimeout(() => burst(w * 0.78, h * 0.34, 42, 7.6), 460);
+            setTimeout(() => burst(w * 0.5, h * 0.24, 52, 8.4), 760);
+        }
+
+        btnYes.addEventListener('click', () => {
+            btnNo.style.display = 'none';
+            switchPanel(panelQuestion, panelFinal);
+            celebration();
+        });
+
+        btnMore.addEventListener('click', celebration);
+    </script>
+</body>
+</html>
